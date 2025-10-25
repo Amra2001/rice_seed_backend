@@ -14,7 +14,8 @@ import tensorflow as tf
 from tensorflow.keras import backend as K
 from ultralytics import YOLO
 # Base URL: will be replaced with Ngrok URL when running
-BASE_URL = "https://khadijah-diploic-nonfacetiously.ngrok-free.dev"
+BASE_URL = os.environ.get("BASE_URL", "http://localhost:8000")
+
 # default for local testing
 
 
@@ -491,4 +492,4 @@ async def get_final_image():
 # -------------------------
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app:app", host="0.0.0.0", port=8000)
